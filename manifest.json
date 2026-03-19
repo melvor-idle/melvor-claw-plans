@@ -1,0 +1,52 @@
+[
+  {
+    "id": "auto-farming",
+    "title": "自动农业",
+    "description": "自动收获、清理、施肥并重新种植农田，使用最优肥料",
+    "status": "draft",
+    "currentStepIndex": -1,
+    "createdAt": null,
+    "updatedAt": null,
+    "deletable": false,
+    "steps": [
+      {
+        "id": "auto-farming-0",
+        "label": "启动自动农业",
+        "description": "每秒扫描所有农田：自动收获成熟作物、清理枯死作物、用最优肥料施肥并在有种子时重新种植。",
+        "code": "//#region src/auto-farming/step.0/code.ts\nif (globalThis.__autoFarming) {\n\tclearInterval(globalThis.__autoFarming);\n\tglobalThis.__autoFarming = null;\n}\nglobalThis.__autoFarming = setInterval(() => {\n\tconst farming = game.farming;\n\tconst composts = [...farming.composts.allObjects].sort((a, b) => b.compostValue - a.compostValue);\n\tfor (const plot of farming.plots.allObjects) {\n\t\tif (plot.state === 3) farming.harvestPlot(plot);\n\t\tif (plot.state === 4) farming.clearDeadPlot(plot);\n\t\tif (plot.state === 1) {\n\t\t\tconst compost = composts.find((c) => game.bank.getQty(c) > 0);\n\t\t\tif (compost) farming.compostPlot(plot, compost, 1);\n\t\t\tconst recipe = plot.selectedRecipe;\n\t\t\tif (recipe && farming.getOwnedRecipeSeeds(recipe) >= farming.getRecipeSeedCost(recipe)) farming.plantPlot(plot, recipe);\n\t\t}\n\t}\n}, 1e3);\n//#endregion\n",
+        "cleanupCode": "//#region src/auto-farming/step.0/cleanup-code.ts\nif (globalThis.__autoFarming) {\n\tclearInterval(globalThis.__autoFarming);\n\tglobalThis.__autoFarming = null;\n}\n//#endregion\n",
+        "durationMs": null,
+        "status": "pending",
+        "startedAt": null,
+        "completedAt": null,
+        "elapsedMs": 0,
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "mining-auto-switch",
+    "title": "采矿自动切换",
+    "description": "当前矿点耗尽后自动切换到可用的最高等级矿点",
+    "status": "draft",
+    "currentStepIndex": -1,
+    "createdAt": null,
+    "updatedAt": null,
+    "deletable": false,
+    "steps": [
+      {
+        "id": "mining-auto-switch-0",
+        "label": "启动采矿自动切换",
+        "description": "每秒检测当前矿点状态，当HP归零或正在刷新时，自动切换到玩家等级可采的最高等级矿点。",
+        "code": "//#region src/mining-auto-switch/step.0/code.ts\nif (globalThis.__miningAutoSwitch) {\n\tclearInterval(globalThis.__miningAutoSwitch);\n\tglobalThis.__miningAutoSwitch = null;\n}\nglobalThis.__miningAutoSwitch = setInterval(() => {\n\tconst mining = game.mining;\n\tconst active = mining.selectedRock;\n\tif (!active) return;\n\tif (active.currentHP <= 0 || active.isRespawning) {\n\t\tconst rocks = mining.actions.allObjects.filter((r) => r !== active && !r.isRespawning && r.currentHP > 0 && mining.level >= r.level).sort((a, b) => b.level - a.level);\n\t\tif (rocks.length > 0) mining.onRockClick(rocks[0]);\n\t}\n}, 1e3);\n//#endregion\n",
+        "cleanupCode": "//#region src/mining-auto-switch/step.0/cleanup-code.ts\nif (globalThis.__miningAutoSwitch) {\n\tclearInterval(globalThis.__miningAutoSwitch);\n\tglobalThis.__miningAutoSwitch = null;\n}\n//#endregion\n",
+        "durationMs": null,
+        "status": "pending",
+        "startedAt": null,
+        "completedAt": null,
+        "elapsedMs": 0,
+        "error": null
+      }
+    ]
+  }
+]
