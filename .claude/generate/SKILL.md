@@ -12,9 +12,9 @@ Generate `manifest.json` from the `src/` directory structure. Each first-level d
    c. Summarize the overall plan into a short `title` and `description` (in Chinese)
    d. List subdirectories `step.0`, `step.1`, ... in order — each becomes a step
    e. For each step:
-      - Read the source TS to understand what it does, write a `label` and `description` (in Chinese)
-      - Read the compiled JS from `.claude/ts2js/output/<dir>/step.N/code.mjs` and put its content into `code`
-      - If `.claude/ts2js/output/<dir>/step.N/cleanup-code.mjs` exists, read it and put its content into `cleanupCode`; otherwise set `cleanupCode` to `""`
+   - Read the source TS to understand what it does, write a `label` and `description` (in Chinese)
+   - Read the compiled JS from `.claude/ts2js/output/<dir>/step.N/code.mjs` and put its content into `code`
+   - If `.claude/ts2js/output/<dir>/step.N/cleanup-code.mjs` exists, read it and put its content into `cleanupCode`; otherwise set `cleanupCode` to `""`
 4. Assemble the full JSON array and write to `manifest.json`
 
 ## Entry Schema
@@ -28,7 +28,7 @@ Generate `manifest.json` from the `src/` directory structure. Each first-level d
   "currentStepIndex": -1,
   "createdAt": null,
   "updatedAt": null,
-  "deletable": false,
+  "editable": false,
   "steps": [
     {
       "id": "<directory-name>-<step-index>",
